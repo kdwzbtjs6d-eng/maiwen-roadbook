@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda · Maiwen's roadbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="text/html" id="dc-tpl">
+<div style="background:#fff;color:#0b1118;font-family:Inter,system-ui,sans-serif;width:100%">
+<header style="border-bottom:1px solid #d5dde6;background:#fff"><div style="max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><a href="index.html" aria-label="Salomon, roadbook home" style="display:flex"><img src="assets/img/salomon-logo.png" alt="Salomon" style="height:22px;width:auto"></a><nav aria-label="Main" style="display:flex;flex-wrap:wrap"><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:15px;font-weight:600;color:#0b1118;border-bottom:2px solid transparent;">Home</a><a href="agenda.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:15px;font-weight:600;color:#0a74d6;border-bottom:2px solid #3da5ff;">Agenda</a><a href="get-ready.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:15px;font-weight:600;color:#0b1118;border-bottom:2px solid transparent;">Get ready</a><a href="my-project.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:15px;font-weight:600;color:#0b1118;border-bottom:2px solid transparent;">My project</a><a href="discover.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:15px;font-weight:600;color:#0b1118;border-bottom:2px solid transparent;">Discover</a><a href="look-back.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:15px;font-weight:600;color:#0b1118;border-bottom:2px solid transparent;">Look back<span style="width:7px;height:7px;border-radius:50%;background:#3da5ff;margin-left:6px"></span></a></nav></div></header>
+<main>
+<section style="max-width:1120px;margin:0 auto;padding:64px 24px 0"><p style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#0a74d6;font-weight:600;margin:0 0 12px;">Agenda</p><h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:48px;line-height:1;margin:0;color:#0b1118;">Your 3 days</h2><p style="margin:0;color:#44556a;font-size:16px;line-height:1.55;margin-top:14px;max-width:640px">4 to 6 January 2027 at the Salomon Annecy Design Center (ADC). Times are Paris time. Pick a day.</p></section>
+<section style="max-width:1120px;margin:0 auto;padding:32px 24px 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:32px">
+<div style="grid-column:span 8">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" role="group" aria-label="Choose a day">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+<button type="button" onClick="{{ print }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:transparent;color:#0b1118;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #8a9bb0;cursor:pointer;font-family:inherit;margin-left:auto">Print / Save as PDF</button>
+</div>
+<div style="background:#f3f6f9;border:1px solid #d5dde6;border-radius:16px;padding:24px;margin-top:20px;background:#e8f3ff;border-color:#b9d9f7"><p style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#0a74d6;font-weight:600;margin:0 0 12px;">{{ theme }}</p><p style="margin:0;color:#44556a;font-size:16px;line-height:1.55;color:#0b1118;font-size:18px">Today's goal: Discover Salomon annecy Design Center</p></div>
+<ol style="list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="5"><li style="{{ s.style }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#0a74d6;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">{{ s.time }}</span><span style="color:#5a6b80;font-size:14px">{{ s.place }}</span></div><h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:26px;line-height:1.1;margin:0;color:#0b1118;margin-top:8px">{{ s.title }}</h3><p style="margin:0;color:#44556a;font-size:16px;line-height:1.55;margin-top:6px">{{ s.desc }}</p><p style="margin:0;color:#44556a;font-size:16px;line-height:1.55;margin-top:8px;color:#5a6b80;font-size:14px">{{ s.who }}</p></li></sc-for>
+</ol></div>
+<aside style="grid-column:span 4"><div style="border-radius:18px;overflow:hidden;position:relative;aspect-ratio:9/14"><img src="assets/img/agenda.jpg" alt="An athlete bending over to stretch, wearing Salomon trail shoes" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div></aside>
+</section></main>
+<footer style="border-top:1px solid #d5dde6;margin-top:96px"><div style="max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px;padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><img src="assets/img/salomon-logo.png" alt="Salomon" style="height:18px;width:auto"><p style="margin:0;color:#44556a;font-size:16px;line-height:1.55;font-size:13px">Maiwen's roadbook · January · 4th to 6th.</p></div></footer>
+</div>
+</script>
+<noscript><p style="padding:24px">This page needs JavaScript for its interactive parts.</p></noscript>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { day: 0 }; }
+  renderVals() {
+    const d = this.state.day;
+    const themes = [['Monday 4 January', 'Discover'], ['Tuesday 5 January', 'Experience'], ['Wednesday 6 January', 'Create']];
+    const on = 'display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #3da5ff;background:#3da5ff;color:#04101c;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;';
+    const off = 'display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #8a9bb0;background:transparent;color:#0b1118;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;';
+    // [time, title, description, who, place, isBreak]
+    const TBC = 'To be confirmed';
+    const days = [
+      [
+        ['09:00 – 10:00', 'E-learning: Salomon history and more', 'Learn the story of the brand at your own pace.', 'On your own', 'Desk'],
+        ['10:00 – 12:00', 'Visit of the ADC', 'Discover the Annecy Design Center.', 'Simon', 'ADC'],
+        ['12:00 – 14:00', 'Lunch', 'Lunch break. Exact time to be confirmed.', 'Take a real break.', '', true],
+        ['14:00 – 15:30', 'Job discovery: Designer and 3D', 'Meet the people who design and model the products.', 'Anaïs Bayart, Léa Le Fort', TBC],
+        ['16:00 – 17:00', 'Get ready: present your project', 'Present your school project and get ready for the week.', 'Simon', 'Isola']
+      ],
+      [
+        ['09:00 – 09:30', 'Retail experience project presentation', 'Discover the retail experience project.', 'Retail experience team', 'Shanghai room'],
+        ['10:00 – 16:00', 'Salomon Science and Research lab', 'A day in the lab where products are tested.', 'Marlène Giandolini', 'Lab'],
+        ['16:00 – 17:00', 'Job discovery: Product Line Manager Sportstyle', 'Find out how a product line is built.', 'Keyvann Zertal', 'Sportstyle open space']
+      ],
+      [
+        ['09:00 – 11:00', 'Job discovery: Retail training', 'See how store teams are trained.', 'Simon', TBC],
+        ['11:00 – 12:00', 'Job discovery: Salomon Foundation manager', 'Learn what the Salomon Foundation does.', 'Jean Hacquart', 'ADC Isola 2'],
+        ['12:00 – 14:00', 'Lunch', 'Lunch break. Exact time to be confirmed.', 'Take a real break.', '', true],
+        ['14:00 – 16:00', 'Job discovery: Salomon store', 'Spend time in a real Salomon store.', 'Simon', 'Salomon store Annecy']
+      ]
+    ];
+    const card = 'background:#f3f6f9;border:1px solid #d5dde6;border-radius:16px;padding:20px 24px;';
+    const lunch = 'background:#fff;border:1px dashed #8a9bb0;border-radius:16px;padding:20px 24px;';
+    return {
+      tabs: [0, 1, 2].map((i) => ({ label: 'Day ' + (i + 1), on: i === d, style: i === d ? on : off, pick: () => this.setState({ day: i }) })),
+      theme: 'Day ' + (d + 1) + ' · ' + themes[d][0] + ' · ' + themes[d][1],
+      print: () => { try { window.print(); } catch (e) {} },
+      slots: days[d].map((b) => ({ time: b[0], title: b[1], desc: b[2], place: b[4] || '', who: b[5] ? b[3] : 'With: ' + b[3], style: b[5] ? lunch : card }))
+    };
+  }
+}
+DC.mount(Component,{page:"agenda"});
+</script>
+</body>
+</html>

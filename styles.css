@@ -1,0 +1,28 @@
+/* Roadbook shared styles (page markup keeps the canvas inline styles; this file adds the base + responsive rules) */
+body{margin:0;background:#fff;color:#0b1118;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+a{color:#0b1118}a:hover{color:#0a74d6}
+textarea::placeholder{color:#5f7186}
+:focus-visible{outline:3px solid #0a74d6;outline-offset:2px}
+img{max-width:100%}
+
+@media (max-width:900px){
+  [style*="repeat(12"]{grid-template-columns:1fr!important}
+  [style*="grid-column:span"]{grid-column:1/-1!important}
+  [style*="grid-template-columns:repeat(3"],[style*="grid-template-columns:repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:600px){
+  [style*="grid-template-columns:repeat"]{grid-template-columns:1fr!important}
+  h1{font-size:clamp(40px,13vw,76px)!important}
+  h2{font-size:clamp(32px,9vw,48px)!important}
+  header nav a{padding:0 10px!important;font-size:14px!important}
+  li[style*="gap:16px"]{flex-wrap:wrap}
+  [style*="flex:0 0 280px"]{flex:1 1 100%!important}
+  [style*="min-height:760px"]{min-height:620px!important}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+  header,footer,button,aside{display:none!important}
+  [style*="repeat(12"]{grid-template-columns:1fr!important}
+  [style*="grid-column:span"]{grid-column:1/-1!important}
+}
